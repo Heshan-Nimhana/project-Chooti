@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love ❤️</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Question Card */
+        .card {
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+            max-width: 420px;
+            width: 90%;
+        }
+
+        h1 {
+            color: #ff3366;
+            margin-bottom: 25px;
+        }
+
+        .buttons {
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 30px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .yes {
+            background: #ff3366;
+            color: white;
+        }
+
+        .no {
+            background: gray;
+            color: white;
+            position: relative;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        /* Congratulation Screen */
+        .congrats-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff4e8a, #ff9a9e);
+            overflow: hidden;
+        }
+
+        .congrats-card {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            animation: fadeIn 1s ease-in-out;
+            max-width: 450px;
+            width: 90%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .congrats-card img {
+            width: 100%;
+            border-radius: 20px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .congrats-card h2 {
+            margin: 10px 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* Falling Hearts */
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff3366;
+            animation: fall 5s linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Countdown Timer */
+        #countdown {
+            font-size: 22px;
+            color: #ff3366;
+            margin-top: 10px;
+        }
+
+        /* Fireworks Canvas */
+        #fireworks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card">
+        <h1>Do You Love Me? ❤️</h1>
+        <div class="buttons">
+            <button class="yes" onclick="sayYes()">ඔව් කියනවා 💖</button>
+            <button class="no" onmouseover="moveNo()">බෑ 😢</button>
+        </div>
+    </div>
+
+    <script>
+        // Move 'No' button
+        function moveNo() {
+            const noButton = document.querySelector('.no');
+            const x = Math.random() * 300 - 150;
+            const y = Math.random() * 200 - 100;
+            noButton.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Show Congratulation Screen
+        function sayYes() {
+            document.body.innerHTML = `
+    <div class="congrats-container">
+        <canvas id="fireworks"></canvas>
+        <div class="congrats-card">
+            <h1 style="color:#ff3366;">🎉 Congratulations 🎉</h1>
+            <h2>Dear Imanya ❤️, You are now Tutuu's Lover 💍</h2>
+            <img src="ourphoto.jpeg" alt="Our Beautiful Moment">
+            <div id="countdown">Counting down: 5</div>
+        </div>
+    </div>
+    `;
+
+            startHearts(30); // Add 30 falling hearts
+            startCountdown(5); // Countdown from 5
+            startFireworks(); // Start fireworks
+        }
+
+        // Falling hearts function
+        function startHearts(num) {
+            for (let i = 0; i < num; i++) {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                heart.innerText = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (3 + Math.random() * 3) + 's';
+                heart.style.fontSize = (15 + Math.random() * 25) + 'px';
+                document.body.appendChild(heart);
+            }
+        }
+
+        // Countdown Timer
+        function startCountdown(seconds) {
+            const countdownEl = document.getElementById('countdown');
+            let counter = seconds;
+            const interval = setInterval(() => {
+                countdownEl.innerText = `Counting down: ${counter}`;
+                counter--;
+                if (counter < 0) {
+                    clearInterval(interval);
+                    countdownEl.innerText = `🎊 Forever Together 🎊`;
+                }
+            }, 1000);
+        }
+
+        // Fireworks using Canvas
+        function startFireworks() {
+            const canvas = document.getElementById('fireworks');
+            const ctx = canvas.getContext('2d');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+
+            const particles = [];
+
+            function random(min, max) { return Math.random() * (max - min) + min; }
+
+            function createFirework() {
+                const x = random(0, canvas.width);
+                const y = random(0, canvas.height / 2);
+                for (let i = 0; i < 50; i++) {
+                    particles.push({
+                        x: x,
+                        y: y,
+                        vx: random(-3, 3),
+                        vy: random(-3, 3),
+                        alpha: 1,
+                        color: `hsl(${random(0, 360)},100%,50%)`
+                    });
+                }
+            }
+
+            function animate() {
+                ctx.fillStyle = 'rgba(0,0,0,0.1)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    let p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.alpha -= 0.02;
+                    ctx.fillStyle = p.color;
+                    ctx.globalAlpha = p.alpha;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (p.alpha <= 0) particles.splice(i, 1);
+                }
+
+                requestAnimationFrame(animate);
+            }
+
+            setInterval(createFirework, 700);
+            animate();
+        }
+    </script>
+
+</body>
+
+</html>
